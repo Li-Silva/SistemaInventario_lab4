@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Sidebar</title>
+
+    <!-- Bootstrap CSS -->
+    <link th:href="@{/bootstrap/css/bootstrap.min.css}" rel="stylesheet">
+
+    <style>
+
+        .sidebar{
+            width: 250px;
+            height: 100vh;
+            background-color: #212529;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding-top: 20px;
+        }
+
+        .sidebar-title{
+            color: white;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .sidebar a{
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover{
+            background-color: #343a40;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <div class="sidebar-title">
+            Inventario Repuestos
+        </div>
+
+        <a th:href="@{/}">
+            🏠 Inicio
+        </a>
+
+        <a th:href="@{/marcas}">
+            📱 Marcas
+        </a>
+
+        <a th:href="@{/modelos}">
+            📲 Modelos
+        </a>
+
+        <a th:href="@{/movimientos}">
+            🔄 Movimientos
+        </a>
+
+        <a th:href="@{/repuestos}">
+            🔧 Repuestos
+        </a>
+
+        <a th:href="@{/usuarios}">
+            👤 Usuarios
+        </a>
+
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script th:src="@{/bootstrap/js/bootstrap.bundle.min.js}"></script>
+
+</body>
+</html>

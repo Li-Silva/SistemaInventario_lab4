@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Salidas de Inventario</title>
+
+    <!-- Bootstrap -->
+    <link th:href="@{/bootstrap/css/bootstrap.min.css}" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            background:linear-gradient(135deg,#eef2ff,#f8fafc);
+            overflow-x:hidden;
+        }
+
+        /* ===== SIDEBAR ===== */
+
+        .sidebar{
+            width:260px;
+            height:100vh;
+            background:linear-gradient(180deg,#111827,#1f2937);
+            position:fixed;
+            top:0;
+            left:0;
+            padding:30px 18px;
+            box-shadow:6px 0px 25px rgba(0,0,0,0.12);
+            z-index:1000;
+        }
+
+        .logo{
+            color:white;
+            text-align:center;
+            font-size:30px;
+            font-weight:700;
+            margin-bottom:45px;
+            letter-spacing:1px;
+        }
+
+        .sidebar a{
+            display:flex;
+            align-items:center;
+            gap:14px;
+            color:#d1d5db;
+            text-decoration:none;
+            padding:15px 18px;
+            margin-bottom:12px;
+            border-radius:16px;
+            transition:all .3s ease;
+            font-size:15px;
+            font-weight:500;
+        }
+
+        .sidebar a i{
+            width:20px;
+            text-align:center;
+            font-size:18px;
+        }
+
+        .sidebar a:hover{
+            background:linear-gradient(135deg,#2563eb,#3b82f6);
+            color:white;
+            transform:translateX(5px);
+            box-shadow:0px 8px 20px rgba(37,99,235,.25);
+        }
+
+        .sidebar a.active{
+            background:linear-gradient(135deg,#2563eb,#3b82f6);
+            color:white;
+            box-shadow:0px 10px 25px rgba(37,99,235,.30);
+        }
+
+        /* ===== CONTENT ===== */
+
+        .content{
+            margin-left:260px;
+            padding:40px;
+            min-height:100vh;
+        }
+
+        /* ===== HEADER ===== */
+
+        .header{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:35px;
+            flex-wrap:wrap;
+            gap:20px;
+        }
+
+        .title{
+            font-size:34px;
+            font-weight:700;
+            color:#111827;
+        }
+
+        /* ===== BUTTON ===== */
+
+        .btn-add{
+            background:linear-gradient(135deg,#2563eb,#3b82f6);
+            color:white;
+            padding:14px 24px;
+            border-radius:16px;
+            text-decoration:none;
+            font-weight:600;
+            transition:all .3s ease;
+            box-shadow:0px 8px 18px rgba(37,99,235,0.25);
+        }
+
+        .btn-add:hover{
+            transform:translateY(-3px);
+            box-shadow:0px 12px 22px rgba(37,99,235,0.35);
+            color:white;
+        }
+
+        /* ===== TABLE CARD ===== */
+
+        .table-card{
+            background:white;
+            border-radius:28px;
+            padding:30px;
+            box-shadow:0px 10px 35px rgba(0,0,0,0.06);
+        }
+
+        /* ===== TABLE ===== */
+
+        .table{
+            margin-bottom:0;
+        }
+
+        .table thead{
+            background:#111827;
+            color:white;
+        }
+
+        .table th{
+            border:none;
+            padding:18px;
+            font-size:14px;
+            font-weight:600;
+        }
+
+        .table td{
+            padding:18px;
+            vertical-align:middle;
+            border-bottom:1px solid #e2e8f0;
+            color:#374151;
+        }
+
+        .table tbody tr:hover{
+            background:#f8fafc;
+        }
+
+        /* ===== BADGES ===== */
+
+        .badge-repuesto{
+            background:#dbeafe;
+            color:#1d4ed8;
+            padding:8px 14px;
+            border-radius:30px;
+            font-size:13px;
+            font-weight:600;
+        }
+
+        .badge-cantidad{
+            background:#fee2e2;
+            color:#dc2626;
+            padding:8px 14px;
+            border-radius:30px;
+            font-size:13px;
+            font-weight:700;
+        }
+
+        .badge-fecha{
+            background:#ecfeff;
+            color:#0891b2;
+            padding:8px 14px;
+            border-radius:30px;
+            font-size:13px;
+            font-weight:600;
+        }
+
+        /* ===== EMPTY ===== */
+
+        .empty{
+            text-align:center;
+            color:#6b7280;
+            padding:30px;
+            font-size:15px;
+            font-weight:500;
+        }
+
+        /* ===== RESPONSIVE ===== */
+
+        @media(max-width:900px){
+
+            .sidebar{
+                width:90px;
+            }
+
+            .sidebar .logo{
+                font-size:18px;
+            }
+
+            .sidebar a span{
+                display:none;
+            }
+
+            .content{
+                margin-left:90px;
+                padding:25px;
+            }
+
+            .header{
+                flex-direction:column;
+                align-items:flex-start;
+            }
+
+            .table-card{
+                overflow-x:auto;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- ===== SIDEBAR ===== -->
+
+<div class="sidebar">
+
+    <div class="logo">
+        📱 Repuestos
+    </div>
+
+    <a th:href="@{/dashboard}">
+        <i class="fa-solid fa-house"></i>
+        <span>Dashboard</span>
+    </a>
+
+    <a th:href="@{/marcas}">
+        <i class="fa-solid fa-mobile-screen"></i>
+        <span>Marcas</span>
+    </a>
+
+    <a th:href="@{/modelos}">
+        <i class="fa-solid fa-tablet-screen-button"></i>
+        <span>Modelos</span>
+    </a>
+
+    <a th:href="@{/repuestos}">
+        <i class="fa-solid fa-screwdriver-wrench"></i>
+        <span>Repuestos</span>
+    </a>
+
+    <a th:href="@{/movimientos}">
+        <i class="fa-solid fa-arrow-right-arrow-left"></i>
+        <span>Movimientos</span>
+    </a>
+
+    <a th:href="@{/movimientos/entradas}">
+        <i class="fa-solid fa-arrow-down"></i>
+        <span>Entradas</span>
+    </a>
+
+    <a th:href="@{/movimientos/salidas}" class="active">
+        <i class="fa-solid fa-arrow-up"></i>
+        <span>Salidas</span>
+    </a>
+
+</div>
+
+<!-- ===== CONTENT ===== -->
+
+<div class="content">
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h1 class="title">
+            Salidas de Inventario
+        </h1>
+
+        <a th:href="@{/movimientos/formsalidas}"
+           class="btn-add">
+
+            <i class="fa-solid fa-plus"></i>
+            Nueva Salida
+
+        </a>
+
+    </div>
+
+    <!-- TABLE CARD -->
+
+    <div class="table-card">
+
+        <table class="table table-hover">
+
+            <thead>
+
+            <tr>
+                <th>ID</th>
+                <th>Repuesto</th>
+                <th>Cantidad</th>
+                <th>Fecha</th>
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            <!-- SI NO HAY DATOS -->
+
+            <tr th:if="${listaSalidas == null or #lists.isEmpty(listaSalidas)}">
+
+                <td colspan="4" class="empty">
+
+                    <i class="fa-solid fa-circle-info"></i>
+                    No hay salidas registradas
+
+                </td>
+
+            </tr>
+
+            <!-- DATOS -->
+
+            <tr th:each="salida : ${listaSalidas}">
+
+                <!-- ID -->
+
+                <td th:text="${salida.id}"></td>
+
+                <!-- REPUESTO -->
+
+                <td>
+
+                    <span class="badge-repuesto"
+                          th:text="${salida.repuesto != null ? salida.repuesto.nombre : 'Sin repuesto'}">
+                    </span>
+
+                </td>
+
+                <!-- CANTIDAD -->
+
+                <td>
+
+                    <span class="badge-cantidad">
+
+                        <span th:text="${salida.cantidad}"></span>
+                        unidades
+
+                    </span>
+
+                </td>
+
+                <!-- FECHA -->
+
+                <td>
+
+                    <span class="badge-fecha"
+                          th:text="${salida.fecha != null ? salida.fecha : 'Sin fecha'}">
+                    </span>
+
+                </td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script th:src="@{/bootstrap/js/bootstrap.bundle.min.js}"></script>
+
+</body>
+
+</html>

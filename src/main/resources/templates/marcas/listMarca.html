@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Lista de Marcas</title>
+
+<link th:href="@{/bootstrap/css/bootstrap.min.css}" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet">
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#eef2ff,#f8fafc);
+    overflow-x:hidden;
+}
+
+/* ===== SIDEBAR ===== */
+
+.sidebar{
+    width:260px;
+    height:100vh;
+    position:fixed;
+    top:0;
+    left:0;
+    background:linear-gradient(180deg,#111827,#1f2937);
+    padding:30px 18px;
+    box-shadow:6px 0px 25px rgba(0,0,0,0.15);
+    z-index:1000;
+}
+
+.logo{
+    color:white;
+    font-size:30px;
+    font-weight:700;
+    text-align:center;
+    margin-bottom:45px;
+    letter-spacing:1px;
+}
+
+.sidebar a{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:15px 18px;
+    margin-bottom:12px;
+    color:#d1d5db;
+    text-decoration:none;
+    border-radius:16px;
+    transition:all .3s ease;
+    font-weight:500;
+    font-size:15px;
+}
+
+.sidebar a i{
+    width:20px;
+    text-align:center;
+    font-size:18px;
+}
+
+.sidebar a:hover{
+    background:linear-gradient(135deg,#2563eb,#3b82f6);
+    color:white;
+    transform:translateX(6px);
+    box-shadow:0px 8px 18px rgba(37,99,235,0.35);
+}
+
+.sidebar a.active{
+    background:linear-gradient(135deg,#2563eb,#3b82f6);
+    color:white;
+    box-shadow:0px 8px 18px rgba(37,99,235,0.35);
+}
+
+/* ===== CONTENT ===== */
+
+.content{
+    margin-left:260px;
+    width:calc(100% - 260px);
+    min-height:100vh;
+    padding:40px;
+    animation:fadeIn .8s ease;
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* ===== HEADER ===== */
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:35px;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.title{
+    font-size:36px;
+    font-weight:700;
+    color:#111827;
+}
+
+.subtitle{
+    color:#6b7280;
+    margin-top:5px;
+    font-size:15px;
+}
+
+/* ===== BUTTON ADD ===== */
+
+.btn-add{
+    background:linear-gradient(135deg,#2563eb,#3b82f6);
+    color:white;
+    padding:14px 26px;
+    border-radius:16px;
+    text-decoration:none;
+    font-weight:600;
+    transition:all .3s ease;
+    box-shadow:0px 10px 20px rgba(37,99,235,0.25);
+}
+
+.btn-add:hover{
+    transform:translateY(-3px) scale(1.04);
+    color:white;
+    box-shadow:0px 15px 25px rgba(37,99,235,0.35);
+}
+
+/* ===== TABLE CARD ===== */
+
+.table-card{
+    background:white;
+    border-radius:28px;
+    padding:30px;
+    box-shadow:0px 10px 30px rgba(0,0,0,0.08);
+    overflow-x:auto;
+}
+
+/* ===== TABLE ===== */
+
+.table{
+    width:100%;
+    border-collapse:separate;
+    border-spacing:0 12px;
+    text-align:center;
+}
+
+.table thead tr{
+    background:#111827;
+    color:white;
+}
+
+.table thead th{
+    border:none;
+    padding:18px;
+    font-size:14px;
+    font-weight:600;
+    text-align:center;
+}
+
+.table tbody tr{
+    background:#f9fafb;
+    transition:all .3s ease;
+}
+
+.table tbody tr:hover{
+    background:#e0f2fe;
+    transform:scale(1.01);
+    box-shadow:0px 5px 15px rgba(0,0,0,0.05);
+}
+
+.table tbody td{
+    padding:18px;
+    vertical-align:middle;
+    border-top:none;
+    text-align:center;
+    color:#334155;
+    font-weight:500;
+}
+
+/* ===== ACTIONS ===== */
+
+.actions{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.btn-edit{
+    background:linear-gradient(135deg,#facc15,#eab308);
+    color:#111827;
+    border:none;
+    padding:10px 18px;
+    border-radius:12px;
+    text-decoration:none;
+    font-size:14px;
+    font-weight:600;
+    min-width:100px;
+    text-align:center;
+    transition:all .3s ease;
+}
+
+.btn-edit:hover{
+    transform:translateY(-2px);
+    background:#eab308;
+    color:black;
+}
+
+.btn-delete{
+    background:linear-gradient(135deg,#ef4444,#dc2626);
+    color:white;
+    border:none;
+    padding:10px 18px;
+    border-radius:12px;
+    text-decoration:none;
+    font-size:14px;
+    font-weight:600;
+    min-width:100px;
+    text-align:center;
+    transition:all .3s ease;
+}
+
+.btn-delete:hover{
+    transform:translateY(-2px);
+    background:#dc2626;
+    color:white;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media(max-width:900px){
+
+    .sidebar{
+        width:90px;
+    }
+
+    .sidebar .logo{
+        font-size:18px;
+    }
+
+    .sidebar a span{
+        display:none;
+    }
+
+    .content{
+        margin-left:90px;
+        width:calc(100% - 90px);
+        padding:25px;
+    }
+
+    .header{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .title{
+        font-size:30px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ===== SIDEBAR ===== -->
+
+<div class="sidebar">
+
+    <div class="logo">
+        📱 Repuestos
+    </div>
+
+    <a th:href="@{/dashboard}">
+        <i class="fa-solid fa-house"></i>
+        <span>Dashboard</span>
+    </a>
+
+    <a th:href="@{/marcas}" class="active">
+        <i class="fa-solid fa-mobile-screen"></i>
+        <span>Marcas</span>
+    </a>
+
+    <a th:href="@{/modelos}">
+        <i class="fa-solid fa-tablet-screen-button"></i>
+        <span>Modelos</span>
+    </a>
+
+    <a th:href="@{/repuestos}">
+        <i class="fa-solid fa-screwdriver-wrench"></i>
+        <span>Repuestos</span>
+    </a>
+
+    <a th:href="@{/movimientos}">
+        <i class="fa-solid fa-arrow-right-arrow-left"></i>
+        <span>Movimientos</span>
+    </a>
+
+    <a th:href="@{/movimientos/entradas}">
+        <i class="fa-solid fa-arrow-down"></i>
+        <span>Entradas</span>
+    </a>
+
+    <a th:href="@{/movimientos/salidas}">
+        <i class="fa-solid fa-arrow-up"></i>
+        <span>Salidas</span>
+    </a>
+
+    <a th:href="@{/usuarios}">
+        <i class="fa-solid fa-user"></i>
+        <span>Usuarios</span>
+    </a>
+
+</div>
+
+<!-- ===== CONTENT ===== -->
+
+<div class="content">
+
+    <!-- ===== HEADER ===== -->
+
+    <div class="header">
+
+        <div>
+
+            <h1 class="title">
+                Lista de Marcas
+            </h1>
+
+            <p class="subtitle">
+                Administra las marcas registradas en el sistema
+            </p>
+
+        </div>
+
+        <a th:href="@{/marcas/nuevo}"
+           class="btn-add">
+
+            <i class="fa-solid fa-plus"></i>
+            Nueva Marca
+
+        </a>
+
+    </div>
+
+    <!-- ===== TABLE CARD ===== -->
+
+    <div class="table-card">
+
+        <table class="table align-middle">
+
+            <thead>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Marca</th>
+                    <th>Acciones</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr th:each="marca : ${marcas}">
+
+                    <td>
+                        <strong th:text="${marca.id}">1</strong>
+                    </td>
+
+                    <td th:text="${marca.nombre}">
+                        Samsung
+                    </td>
+
+                    <td>
+
+                        <div class="actions">
+
+                            <a th:href="@{/marcas/editar/{id}(id=${marca.id})}"
+                               class="btn-edit">
+
+                                <i class="fa-solid fa-pen"></i>
+                                Editar
+
+                            </a>
+
+                            <a th:href="@{/marcas/eliminar/{id}(id=${marca.id})}"
+                               class="btn-delete">
+
+                                <i class="fa-solid fa-trash"></i>
+                                Eliminar
+
+                            </a>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script th:src="@{/bootstrap/js/bootstrap.bundle.min.js}"></script>
+
+</body>
+
+</html>

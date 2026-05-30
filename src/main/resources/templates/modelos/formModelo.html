@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Formulario Modelo</title>
+
+<link th:href="@{/bootstrap/css/bootstrap.min.css}" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet">
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+/* ===== BODY ===== */
+
+body{
+    background:linear-gradient(to right,#f8fafc,#eef2ff);
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+/* ===== SIDEBAR ===== */
+
+.sidebar{
+    width:260px;
+    height:100vh;
+    position:fixed;
+    top:0;
+    left:0;
+    background:linear-gradient(180deg,#111827,#1f2937);
+    padding:30px 18px;
+    box-shadow:6px 0px 25px rgba(0,0,0,0.15);
+    z-index:1000;
+}
+
+.logo{
+    color:white;
+    font-size:30px;
+    font-weight:700;
+    text-align:center;
+    margin-bottom:45px;
+    letter-spacing:1px;
+}
+
+.sidebar a{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:15px 18px;
+    margin-bottom:12px;
+    color:#d1d5db;
+    text-decoration:none;
+    border-radius:16px;
+    transition:all .3s ease;
+    font-weight:500;
+    font-size:15px;
+}
+
+.sidebar a i{
+    width:20px;
+    text-align:center;
+    font-size:18px;
+}
+
+.sidebar a:hover{
+    background:linear-gradient(135deg,#2563eb,#3b82f6);
+    color:white;
+    transform:translateX(6px);
+    box-shadow:0px 8px 18px rgba(37,99,235,0.35);
+}
+
+.sidebar a.active{
+    background:linear-gradient(135deg,#2563eb,#3b82f6);
+    color:white;
+    box-shadow:0px 8px 18px rgba(37,99,235,0.35);
+}
+
+/* ===== CONTENT ===== */
+
+.content{
+    margin-left:260px;
+    width:calc(100% - 260px);
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:40px;
+}
+
+/* ===== CARD ===== */
+
+.card-form{
+    width:100%;
+    max-width:650px;
+
+    background:white;
+    border-radius:30px;
+
+    padding:50px;
+
+    box-shadow:0px 12px 35px rgba(0,0,0,0.08);
+
+    animation:fadeIn .8s ease;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* ===== ICON ===== */
+
+.icon-container{
+    width:95px;
+    height:95px;
+
+    background:linear-gradient(135deg,#2563eb,#60a5fa);
+
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    margin:0 auto 25px;
+
+    color:white;
+    font-size:40px;
+
+    box-shadow:0px 8px 22px rgba(37,99,235,0.35);
+}
+
+/* ===== TITLES ===== */
+
+.title{
+    text-align:center;
+    color:#111827;
+    font-size:34px;
+    font-weight:700;
+    margin-bottom:10px;
+    width:100%;
+}
+
+.subtitle{
+    text-align:center;
+    color:#6b7280;
+    margin-bottom:35px;
+    font-size:15px;
+    width:100%;
+}
+
+/* ===== FORM ===== */
+
+form{
+    width:100%;
+}
+
+/* ===== INPUTS ===== */
+
+.form-label{
+    color:#374151;
+    font-weight:600;
+    margin-bottom:8px;
+    display:block;
+}
+
+.form-control,
+.form-select{
+    width:100%;
+    height:58px;
+
+    border-radius:16px;
+    border:1px solid #d1d5db;
+
+    background:#f9fafb;
+    color:#111827;
+
+    padding:0 18px;
+
+    font-size:15px;
+
+    transition:all .3s ease;
+}
+
+.form-control:focus,
+.form-select:focus{
+    background:white;
+    border-color:#3b82f6;
+    box-shadow:0px 0px 12px rgba(59,130,246,0.25);
+}
+
+/* ===== BUTTONS ===== */
+
+.buttons{
+    width:100%;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    gap:18px;
+
+    margin-top:30px;
+}
+
+.btn-back,
+.btn-save{
+    flex:1;
+
+    height:55px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border:none;
+    border-radius:16px;
+
+    font-size:15px;
+    font-weight:600;
+
+    transition:all .3s ease;
+}
+
+.btn-back{
+    background:#e5e7eb;
+    color:#111827;
+    text-decoration:none;
+}
+
+.btn-back:hover{
+    background:#d1d5db;
+    color:#111827;
+    transform:translateY(-2px);
+}
+
+.btn-save{
+    background:linear-gradient(135deg,#2563eb,#3b82f6);
+    color:white;
+}
+
+.btn-save:hover{
+    transform:translateY(-2px);
+    box-shadow:0px 8px 20px rgba(37,99,235,0.35);
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media(max-width:900px){
+
+    .sidebar{
+        width:90px;
+    }
+
+    .sidebar .logo{
+        font-size:18px;
+    }
+
+    .sidebar a span{
+        display:none;
+    }
+
+    .content{
+        margin-left:90px;
+        width:calc(100% - 90px);
+        padding:25px;
+    }
+
+    .card-form{
+        padding:35px 25px;
+    }
+
+    .buttons{
+        flex-direction:column;
+    }
+
+    .btn-back,
+    .btn-save{
+        width:100%;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ===== SIDEBAR ===== -->
+
+<div class="sidebar">
+
+    <div class="logo">
+        📱 Repuestos
+    </div>
+
+    <a th:href="@{/dashboard}">
+        <i class="fa-solid fa-house"></i>
+        <span>Dashboard</span>
+    </a>
+
+    <a th:href="@{/marcas}">
+        <i class="fa-solid fa-mobile-screen"></i>
+        <span>Marcas</span>
+    </a>
+
+    <a th:href="@{/modelos}" class="active">
+        <i class="fa-solid fa-tablet-screen-button"></i>
+        <span>Modelos</span>
+    </a>
+
+    <a th:href="@{/repuestos}">
+        <i class="fa-solid fa-screwdriver-wrench"></i>
+        <span>Repuestos</span>
+    </a>
+
+    <a th:href="@{/movimientos}">
+        <i class="fa-solid fa-arrow-right-arrow-left"></i>
+        <span>Movimientos</span>
+    </a>
+
+    <a th:href="@{/movimientos/entradas}">
+        <i class="fa-solid fa-arrow-down"></i>
+        <span>Entradas</span>
+    </a>
+
+    <a th:href="@{/movimientos/salidas}">
+        <i class="fa-solid fa-arrow-up"></i>
+        <span>Salidas</span>
+    </a>
+
+    <a th:href="@{/usuarios}">
+        <i class="fa-solid fa-user"></i>
+        <span>Usuarios</span>
+    </a>
+
+</div>
+
+<!-- ===== CONTENT ===== -->
+
+<div class="content">
+
+    <div class="card-form">
+
+        <!-- ===== ICON ===== -->
+
+        <div class="icon-container">
+            <i class="fa-solid fa-tablet-screen-button"></i>
+        </div>
+
+        <!-- ===== TITLES ===== -->
+
+        <h2 class="title">
+            Registrar Modelo
+        </h2>
+
+        <p class="subtitle">
+            Agrega nuevos modelos de teléfonos al inventario
+        </p>
+
+        <!-- ===== FORM ===== -->
+
+        <form th:action="@{/modelos/guardar}"
+              th:object="${modelo}"
+              method="post">
+
+            <!-- ===== ID ===== -->
+
+            <input type="hidden"
+                   th:field="*{idModelo}">
+
+            <!-- ===== NOMBRE ===== -->
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Nombre del Modelo
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       th:field="*{nombre}"
+                       placeholder="Ejemplo: Galaxy A14"
+                       required>
+
+            </div>
+
+            <!-- ===== MARCA ===== -->
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Marca
+                </label>
+
+                <select class="form-select"
+                        th:field="*{marca}"
+                        required>
+
+                    <option value="">
+                        Seleccione una marca
+                    </option>
+
+                    <option th:each="m : ${listMarcas}"
+                            th:value="${m.id}"
+                            th:text="${m.nombre}">
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- ===== BUTTONS ===== -->
+
+            <div class="buttons">
+
+                <button type="submit"
+                        class="btn-save">
+
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    &nbsp; Guardar Modelo
+
+                </button>
+
+                <a th:href="@{/modelos}"
+                   class="btn-back">
+
+                    <i class="fa-solid fa-arrow-left"></i>
+                    &nbsp; Regresar
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script th:src="@{/bootstrap/js/bootstrap.bundle.min.js}"></script>
+
+</body>
+
+</html>

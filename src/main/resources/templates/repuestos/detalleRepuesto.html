@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Formulario Repuesto</title>
+
+<link th:href="@{/bootstrap/css/bootstrap.min.css}" rel="stylesheet">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+/* ===== BODY ===== */
+
+body{
+    background:
+    radial-gradient(circle at top left,#dbeafe,#eff6ff 35%),
+    radial-gradient(circle at bottom right,#c7d2fe,#eef2ff 40%);
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+/* ===== SIDEBAR ===== */
+
+.sidebar{
+    width:270px;
+    height:100vh;
+    position:fixed;
+    top:0;
+    left:0;
+    background:linear-gradient(180deg,#0f172a,#111827,#1e293b);
+    padding:30px 18px;
+    box-shadow:8px 0px 30px rgba(0,0,0,0.18);
+    z-index:1000;
+}
+
+.logo{
+    color:white;
+    font-size:32px;
+    font-weight:700;
+    text-align:center;
+    margin-bottom:50px;
+    letter-spacing:1px;
+}
+
+.logo span{
+    color:#60a5fa;
+}
+
+.sidebar a{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:16px 18px;
+    margin-bottom:14px;
+    color:#cbd5e1;
+    text-decoration:none;
+    border-radius:18px;
+    transition:all .3s ease;
+    font-weight:500;
+    font-size:15px;
+}
+
+.sidebar a i{
+    width:22px;
+    text-align:center;
+    font-size:18px;
+}
+
+.sidebar a:hover{
+    background:linear-gradient(135deg,#2563eb,#3b82f6);
+    color:white;
+    transform:translateX(6px);
+    box-shadow:0px 10px 22px rgba(37,99,235,0.35);
+}
+
+.sidebar a.active{
+    background:linear-gradient(135deg,#2563eb,#3b82f6);
+    color:white;
+    box-shadow:0px 10px 22px rgba(37,99,235,0.35);
+}
+
+/* ===== CONTENT ===== */
+
+.content{
+    margin-left:270px;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:45px;
+}
+
+/* ===== CARD ===== */
+
+.card-form{
+    width:100%;
+    max-width:760px;
+    background:rgba(255,255,255,0.88);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,0.4);
+    border-radius:34px;
+    padding:50px;
+    box-shadow:
+    0px 15px 40px rgba(0,0,0,0.08),
+    0px 4px 10px rgba(255,255,255,0.4) inset;
+    animation:fadeIn .8s ease;
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* ===== ICON ===== */
+
+.icon-container{
+    width:105px;
+    height:105px;
+    background:linear-gradient(135deg,#2563eb,#60a5fa);
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin:0 auto 28px;
+    color:white;
+    font-size:42px;
+    box-shadow:0px 10px 28px rgba(37,99,235,0.4);
+    position:relative;
+}
+
+.icon-container::after{
+    content:'';
+    position:absolute;
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    border:2px dashed rgba(37,99,235,0.25);
+}
+
+/* ===== TITLES ===== */
+
+.title{
+    text-align:center;
+    color:#0f172a;
+    font-size:38px;
+    font-weight:700;
+    margin-bottom:12px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#64748b;
+    margin-bottom:40px;
+    font-size:15px;
+}
+
+/* ===== FORM ===== */
+
+.form-label{
+    color:#1e293b;
+    font-weight:600;
+    margin-bottom:10px;
+    font-size:14px;
+}
+
+.form-control,
+.form-select{
+    height:60px;
+    border-radius:18px;
+    border:1px solid #dbeafe;
+    background:#f8fafc;
+    color:#0f172a;
+    padding-left:20px;
+    font-size:15px;
+    transition:all .3s ease;
+}
+
+.form-control:focus,
+.form-select:focus{
+    background:white;
+    border-color:#3b82f6;
+    box-shadow:0px 0px 16px rgba(59,130,246,0.18);
+    transform:scale(1.01);
+}
+
+/* ===== TEXTAREA ===== */
+
+.textarea-custom{
+    min-height:140px !important;
+    height:140px !important;
+    border-radius:18px;
+    border:1px solid #dbeafe;
+    background:#f8fafc;
+    color:#0f172a;
+    padding:18px 20px;
+    font-size:15px;
+    line-height:1.6;
+    resize:none;
+    transition:all .3s ease;
+}
+
+.textarea-custom:focus{
+    background:white;
+    border-color:#3b82f6;
+    box-shadow:0px 0px 16px rgba(59,130,246,0.18);
+    transform:scale(1.01);
+}
+
+/* ===== GRID ===== */
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+/* ===== BUTTONS ===== */
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:18px;
+    margin-top:35px;
+}
+
+.btn-save,
+.btn-back{
+    width:230px;
+    height:58px;
+    border:none;
+    border-radius:18px;
+    font-size:15px;
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    transition:all .3s ease;
+    text-decoration:none;
+}
+
+/* ===== SAVE BUTTON ===== */
+
+.btn-save{
+    background:linear-gradient(135deg,#2563eb,#3b82f6);
+    color:white;
+    box-shadow:0px 10px 22px rgba(37,99,235,0.3);
+}
+
+.btn-save:hover{
+    transform:translateY(-3px) scale(1.02);
+    box-shadow:0px 15px 28px rgba(37,99,235,0.4);
+}
+
+/* ===== BACK BUTTON ===== */
+
+.btn-back{
+    background:white;
+    color:#111827;
+    border:1px solid #d1d5db;
+}
+
+.btn-back:hover{
+    background:#f3f4f6;
+    color:#111827;
+    transform:translateY(-3px);
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media(max-width:950px){
+
+    .sidebar{
+        width:95px;
+    }
+
+    .sidebar .logo{
+        font-size:18px;
+    }
+
+    .sidebar a span{
+        display:none;
+    }
+
+    .content{
+        margin-left:95px;
+        padding:25px;
+    }
+
+    .card-form{
+        padding:35px 25px;
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .buttons{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .btn-save,
+    .btn-back{
+        width:100%;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ===== SIDEBAR ===== -->
+
+<div class="sidebar">
+
+    <div class="logo">
+        📱 <span>Repuestos</span>
+    </div>
+
+    <a th:href="@{/dashboard}">
+        <i class="fa-solid fa-house"></i>
+        <span>Dashboard</span>
+    </a>
+
+    <a th:href="@{/marcas}">
+        <i class="fa-solid fa-mobile-screen"></i>
+        <span>Marcas</span>
+    </a>
+
+    <a th:href="@{/modelos}">
+        <i class="fa-solid fa-tablet-screen-button"></i>
+        <span>Modelos</span>
+    </a>
+
+    <a th:href="@{/repuestos}" class="active">
+        <i class="fa-solid fa-screwdriver-wrench"></i>
+        <span>Repuestos</span>
+    </a>
+
+    <a th:href="@{/movimientos}">
+        <i class="fa-solid fa-arrow-right-arrow-left"></i>
+        <span>Movimientos</span>
+    </a>
+
+    <a th:href="@{/movimientos/entradas}">
+        <i class="fa-solid fa-arrow-down"></i>
+        <span>Entradas</span>
+    </a>
+
+    <a th:href="@{/movimientos/salidas}">
+        <i class="fa-solid fa-arrow-up"></i>
+        <span>Salidas</span>
+    </a>
+
+    <a th:href="@{/usuarios}">
+        <i class="fa-solid fa-user"></i>
+        <span>Usuarios</span>
+    </a>
+
+</div>
+
+<!-- ===== CONTENT ===== -->
+
+<div class="content">
+
+    <div class="card-form">
+
+        <!-- ===== ICON ===== -->
+
+        <div class="icon-container">
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+        </div>
+
+        <!-- ===== TITLES ===== -->
+
+        <h2 class="title">
+            Registrar Repuesto
+        </h2>
+
+        <p class="subtitle">
+            Gestiona y agrega nuevos repuestos al inventario del sistema
+        </p>
+
+        <!-- ===== FORM ===== -->
+
+        <form th:action="@{/repuestos/guardar}"
+              th:object="${repuesto}"
+              method="post">
+
+            <!-- ===== ID ===== -->
+
+            <input type="hidden"
+                   th:field="*{idRepuesto}">
+
+            <!-- ===== GRID ===== -->
+
+            <div class="form-grid">
+
+                <!-- ===== NOMBRE ===== -->
+
+                <div class="mb-4">
+
+                    <label class="form-label">
+                        Nombre del Repuesto
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           th:field="*{nombre}"
+                           placeholder="Ejemplo: Pantalla Samsung"
+                           required>
+
+                </div>
+
+                <!-- ===== STOCK ===== -->
+
+                <div class="mb-4">
+
+                    <label class="form-label">
+                        Stock
+                    </label>
+
+                    <input type="number"
+                           class="form-control"
+                           th:field="*{stock}"
+                           placeholder="Cantidad disponible"
+                           required>
+
+                </div>
+
+                <!-- ===== PRECIO ===== -->
+
+                <div class="mb-4">
+
+                    <label class="form-label">
+                        Precio
+                    </label>
+
+                    <input type="number"
+                           step="0.01"
+                           class="form-control"
+                           th:field="*{precio}"
+                           placeholder="Ingrese precio"
+                           required>
+
+                </div>
+
+                <!-- ===== MODELO ===== -->
+
+                <div class="mb-4">
+
+                    <label class="form-label">
+                        Modelo
+                    </label>
+
+                    <select class="form-select"
+                            th:field="*{modelo}"
+                            required>
+
+                        <option value="">
+                            Seleccione un modelo
+                        </option>
+
+                        <option th:each="m : ${listaModelos}"
+                                th:value="${m.idModelo}"
+                                th:text="${m.nombre}">
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <!-- ===== DESCRIPCION ===== -->
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Descripción
+                </label>
+
+                <textarea class="form-control textarea-custom"
+                          th:field="*{descripcion}"
+                          placeholder="Descripción del repuesto">
+                </textarea>
+
+            </div>
+
+            <!-- ===== BUTTONS ===== -->
+
+            <div class="buttons">
+
+                <button type="submit"
+                        class="btn-save">
+
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    Guardar Repuesto
+
+                </button>
+
+                <a th:href="@{/repuestos}"
+                   class="btn-back">
+
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Regresar
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script th:src="@{/bootstrap/js/bootstrap.bundle.min.js}"></script>
+
+</body>
+
+</html>

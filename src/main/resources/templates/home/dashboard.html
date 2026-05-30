@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Dashboard</title>
+
+<link th:href="@{/bootstrap/css/bootstrap.min.css}" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet">
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#eef2ff,#f8fafc);
+    overflow-x:hidden;
+}
+
+/* ===== SIDEBAR ===== */
+
+.sidebar{
+    width:260px;
+    height:100vh;
+    position:fixed;
+    top:0;
+    left:0;
+    background:linear-gradient(180deg,#111827,#1f2937);
+    padding:30px 18px;
+    box-shadow:6px 0px 25px rgba(0,0,0,0.15);
+    z-index:1000;
+}
+
+.logo{
+    color:white;
+    font-size:30px;
+    font-weight:700;
+    text-align:center;
+    margin-bottom:45px;
+    letter-spacing:1px;
+}
+
+.sidebar a{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:15px 18px;
+    margin-bottom:12px;
+    color:#d1d5db;
+    text-decoration:none;
+    border-radius:16px;
+    transition:all .3s ease;
+    font-weight:500;
+    font-size:15px;
+}
+
+.sidebar a i{
+    font-size:18px;
+}
+
+.sidebar a:hover{
+    background:linear-gradient(135deg,#2563eb,#3b82f6);
+    color:white;
+    transform:translateX(6px);
+    box-shadow:0px 8px 18px rgba(37,99,235,0.35);
+}
+
+.sidebar a.active{
+    background:linear-gradient(135deg,#2563eb,#3b82f6);
+    color:white;
+    box-shadow:0px 8px 18px rgba(37,99,235,0.35);
+}
+
+/* ===== CONTENT ===== */
+
+.content{
+    margin-left:260px;
+    width:calc(100% - 260px);
+    min-height:100vh;
+    padding:40px;
+    display:flex;
+    justify-content:center;
+    animation:fadeIn .8s ease;
+}
+
+.content-wrapper{
+    width:100%;
+    max-width:1400px;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ===== TITLES ===== */
+
+.title{
+    font-size:38px;
+    font-weight:700;
+    color:#111827;
+}
+
+.subtitle{
+    color:#64748b;
+    margin-top:6px;
+    margin-bottom:35px;
+    font-size:15px;
+}
+
+/* ===== CARDS ===== */
+
+.dashboard-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+    margin-bottom:35px;
+}
+
+.dashboard-card{
+    border-radius:28px;
+    padding:30px;
+    color:white;
+    transition:all .3s ease;
+    box-shadow:0px 12px 30px rgba(0,0,0,0.12);
+}
+
+.dashboard-card:hover{
+    transform:translateY(-6px);
+}
+
+.dashboard-card h5{
+    font-size:16px;
+    font-weight:500;
+    margin-bottom:12px;
+}
+
+.dashboard-card h2{
+    font-size:38px;
+    font-weight:700;
+}
+
+.dashboard-card i{
+    font-size:32px;
+    margin-bottom:18px;
+}
+
+.bg-blue{
+    background:linear-gradient(135deg,#2563eb,#3b82f6);
+}
+
+.bg-green{
+    background:linear-gradient(135deg,#16a34a,#22c55e);
+}
+
+/* ===== TABLE ===== */
+
+.table-card{
+    width:100%;
+    background:white;
+    border-radius:28px;
+    padding:30px;
+    box-shadow:0px 10px 30px rgba(0,0,0,0.08);
+    overflow-x:auto;
+}
+
+.table-title{
+    font-size:24px;
+    font-weight:700;
+    color:#111827;
+    margin-bottom:25px;
+}
+
+.table{
+    width:100%;
+    border-collapse:separate;
+    border-spacing:0 12px;
+    text-align:center;
+}
+
+.table thead tr{
+    background:#111827;
+    color:white;
+}
+
+.table thead th{
+    border:none;
+    padding:18px;
+    font-size:14px;
+    font-weight:600;
+    text-align:center;
+}
+
+.table tbody tr{
+    background:#f9fafb;
+    transition:all .3s ease;
+}
+
+.table tbody tr:hover{
+    background:#e0f2fe;
+    transform:scale(1.01);
+    box-shadow:0px 5px 15px rgba(0,0,0,0.05);
+}
+
+.table tbody td{
+    padding:18px;
+    vertical-align:middle;
+    border-top:none;
+    text-align:center;
+}
+
+/* ===== BADGES ===== */
+
+.badge-entry{
+    background:#dcfce7;
+    color:#15803d;
+    padding:8px 14px;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:600;
+}
+
+.badge-exit{
+    background:#fee2e2;
+    color:#dc2626;
+    padding:8px 14px;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:600;
+}
+
+.date{
+    color:#64748b;
+    font-weight:500;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media(max-width:900px){
+
+    .sidebar{
+        width:90px;
+    }
+
+    .sidebar .logo{
+        font-size:18px;
+    }
+
+    .sidebar a span{
+        display:none;
+    }
+
+    .content{
+        margin-left:90px;
+        width:calc(100% - 90px);
+        padding:25px;
+    }
+
+    .title{
+        font-size:30px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ===== SIDEBAR ===== -->
+
+<div class="sidebar">
+
+    <div class="logo">
+        📱 Repuestos
+    </div>
+
+    <a th:href="@{/dashboard}" class="active">
+        <i class="fa-solid fa-house"></i>
+        <span>Dashboard</span>
+    </a>
+
+    <a th:href="@{/marcas}">
+        <i class="fa-solid fa-mobile-screen"></i>
+        <span>Marcas</span>
+    </a>
+
+    <a th:href="@{/modelos}">
+        <i class="fa-solid fa-tablet-screen-button"></i>
+        <span>Modelos</span>
+    </a>
+
+    <a th:href="@{/repuestos}">
+        <i class="fa-solid fa-screwdriver-wrench"></i>
+        <span>Repuestos</span>
+    </a>
+
+    <a th:href="@{/movimientos}">
+        <i class="fa-solid fa-arrow-right-arrow-left"></i>
+        <span>Movimientos</span>
+    </a>
+
+    <!-- ===== ENTRADAS ===== -->
+
+    <a th:href="@{/movimientos/entradas}">
+        <i class="fa-solid fa-arrow-down"></i>
+        <span>Entradas</span>
+    </a>
+
+    <!-- ===== SALIDAS ===== -->
+
+    <a th:href="@{/movimientos/salidas}">
+        <i class="fa-solid fa-arrow-up"></i>
+        <span>Salidas</span>
+    </a>
+
+</div>
+
+<!-- ===== CONTENT ===== -->
+
+<div class="content">
+
+    <div class="content-wrapper">
+
+        <!-- ===== TITULO ===== -->
+
+        <h1 class="title">
+            Dashboard
+        </h1>
+
+        <p class="subtitle">
+            Gestión general del sistema
+        </p>
+
+        <!-- ===== CARDS ===== -->
+
+        <div class="dashboard-grid">
+
+            <div class="dashboard-card bg-blue">
+
+                <i class="fa-solid fa-mobile-screen"></i>
+
+                <h5>Marcas</h5>
+
+                <h2 th:text="${totalMarcas}">
+                    0
+                </h2>
+
+            </div>
+
+            <div class="dashboard-card bg-green">
+
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+
+                <h5>Repuestos</h5>
+
+                <h2 th:text="${totalRepuestos}">
+                    0
+                </h2>
+
+            </div>
+
+        </div>
+
+        <!-- ===== TABLE ===== -->
+
+        <div class="table-card">
+
+            <h3 class="table-title">
+                Últimos Movimientos
+            </h3>
+
+            <table class="table align-middle">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Repuesto</th>
+                        <th>Tipo</th>
+                        <th>Fecha</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr th:if="${listaMovimientos == null or #lists.isEmpty(listaMovimientos)}">
+
+                        <td colspan="4">
+                            No hay movimientos registrados
+                        </td>
+
+                    </tr>
+
+                    <tr th:each="mov : ${listaMovimientos}">
+
+                        <td>
+                            <strong th:text="${mov.id}"></strong>
+                        </td>
+
+                        <td th:text="${mov.repuesto != null ? mov.repuesto.nombre : 'Sin repuesto'}">
+                        </td>
+
+                        <td>
+
+                            <span th:if="${mov.tipo == 'entrada'}"
+                                  class="badge-entry">
+                                Entrada
+                            </span>
+
+                            <span th:if="${mov.tipo == 'salida'}"
+                                  class="badge-exit">
+                                Salida
+                            </span>
+
+                        </td>
+
+                        <td class="date"
+                            th:text="${mov.fecha != null ? mov.fecha : 'Sin fecha'}">
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script th:src="@{/bootstrap/js/bootstrap.bundle.min.js}"></script>
+
+</body>
+
+</html>
