@@ -34,7 +34,7 @@ public class RepuestoController {
     }
 
     
-    // FORMULARIO NUEVO REPUESTO
+    //NUEVO REPUESTO
 
     @GetMapping("/repuestos/nuevo")
     public String nuevoRepuesto(Model model) {

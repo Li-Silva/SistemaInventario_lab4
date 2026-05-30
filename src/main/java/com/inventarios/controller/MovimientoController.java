@@ -22,9 +22,8 @@ public class MovimientoController {
         this.repuestoService = repuestoService;
     }
 
-    // =========================
     // LISTA GENERAL (ENTRADAS + SALIDAS)
-    // =========================
+
     @GetMapping
     public String listarMovimientos(Model model) {
 
@@ -34,19 +33,18 @@ public class MovimientoController {
         return "movimientos/listMovimiento";
     }
 
-    // =========================
-    // LISTA ENTRADAS (opcional si aún la usas)
-    // =========================
+
+    // LISTA ENTRADAS
+
     @GetMapping("/entradas")
     public String mostrarEntradas(Model model) {
         model.addAttribute("listaEntradas",
                 movimientoService.obtenerEntradas());
         return "movimientos/entradas";
     }
+    
+    // LISTA SALIDAS 
 
-    // =========================
-    // LISTA SALIDAS (opcional si aún la usas)
-    // =========================
     @GetMapping("/salidas")
     public String mostrarSalidas(Model model) {
         model.addAttribute("listaSalidas",
@@ -54,9 +52,8 @@ public class MovimientoController {
         return "movimientos/salidas";
     }
 
-    // =========================
     // FORM ENTRADAS
-    // =========================
+
     @GetMapping("/formentradas")
     public String mostrarFormEntradas(Model model) {
 
@@ -71,9 +68,8 @@ public class MovimientoController {
         return "movimientos/formentradas";
     }
 
-    // =========================
     // FORM SALIDAS
-    // =========================
+
     @GetMapping("/formsalidas")
     public String mostrarFormSalidas(Model model) {
 
@@ -88,15 +84,13 @@ public class MovimientoController {
         return "movimientos/formsalidas";
     }
 
-    // =========================
-    // GUARDAR MOVIMIENTO (CORREGIDO)
-    // =========================
+    // GUARDAR MOVIMIENTO 
+
     @PostMapping("/guardar")
     public String guardarMovimiento(@ModelAttribute Movimiento movimiento) {
 
         movimientoService.guardarMovimiento(movimiento);
 
-        // 👉 SIEMPRE IR A LISTA GENERAL
         return "redirect:/movimientos";
     }
 }

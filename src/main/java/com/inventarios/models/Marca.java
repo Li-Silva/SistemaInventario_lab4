@@ -20,7 +20,7 @@ public class Marca {
     public Marca() {
     }
 
-    // CONSTRUCTOR
+    // CONSTRUCTOR CREA EL OBJETO Y ASIGNA DATOS EN UNA SOLA LINEA
     public Marca(Integer id, String nombre) {
         this.id = id;
         this.nombre = nombre;
