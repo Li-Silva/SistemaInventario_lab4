@@ -27,7 +27,7 @@ public class MarcaController {
         return "marcas/listMarca";
     }
 
-    // FORMULARIO NUEVO
+    // NUEVA MARCA
     @GetMapping("/marcas/nuevo")
     public String nuevo(Model model) {
 
@@ -41,7 +41,7 @@ public class MarcaController {
     public String guardar(@ModelAttribute Marca marca,
                            Model model) {
 
-        // VALIDAR SI YA EXISTE
+        // VALIDAR SI YA EXISTE LA MARCA
         if(repo.existsByNombreIgnoreCase(marca.getNombre())) {
 
             model.addAttribute("error",
@@ -52,7 +52,7 @@ public class MarcaController {
             return "marcas/formMarca";
         }
 
-        // FORMATO CAPITALIZADO
+        // FORMATO PRIMERA MAYUSCULA LO CUAL NO PERMITIRA INGRESAR UNA MARCA MAS VECES 
         String nombre = marca.getNombre();
 
         nombre = nombre.substring(0,1).toUpperCase() +
